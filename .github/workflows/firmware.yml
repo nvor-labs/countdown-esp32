@@ -60,19 +60,15 @@ jobs:
           disable_search: true
 
   # One build per server: prod is what a plain `pio run -e esp-wrover-kit` builds, and dev is the same boards with
-  # the `-dev` environments (see [broker] in platformio.ini). Both are built on every run so a broken -dev
-  # environment shows up in a pull request, not at release time.
+  # the `-dev` environments (see [broker] in platformio.ini). Pull requests build prod only, since dev boards are
+  # flashed locally from PlatformIO; pushes to main and releases build both.
   build:
     name: build (${{ matrix.target }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - target: prod
-            suffix: ""
-          - target: dev
-            suffix: "-dev"
+        target: ${{ github.event_name == 'pull_request' && fromJSON('["prod"]') || fromJSON('["prod", "dev"]') }}
     env:
       # The hardware environments: one per panel. Add a new one here and in platformio.ini (both targets).
       HARDWARE: esp-wrover-kit esp-wrover-kit-it8951
@@ -102,7 +98,7 @@ jobs:
 
       - name: Build firmware
         env:
-          SUFFIX: ${{ matrix.suffix }}
+          SUFFIX: ${{ matrix.target == 'dev' && '-dev' || '' }}
         run: |
           envs=()
           for hardware in $HARDWARE; do envs+=(-e "$hardware$SUFFIX"); done
@@ -111,7 +107,7 @@ jobs:
       # countdown-esp32-<hardware env>-<target>-<ref>[-merged].bin; on a release the ref is the tag.
       - name: Collect binaries
         env:
-          SUFFIX: ${{ matrix.suffix }}
+          SUFFIX: ${{ matrix.target == 'dev' && '-dev' || '' }}
           TARGET: ${{ matrix.target }}
           VERSION: ${{ inputs.version }}
         run: |
