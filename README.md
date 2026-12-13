@@ -112,8 +112,8 @@ compatible with another controller.
 
 ### Flashing without PlatformIO
 
-Get the binaries from a [release](#releases) (the **Releases** page), or from a successful **Firmware** GitHub
-Actions run: pull request runs have `firmware-prod` and runs on `main` have `firmware-dev` (unzip it). The files
+Get the binaries from a [release](#releases) (the **Releases** page, `prod` only), or from a successful **Firmware**
+GitHub Actions run: pull request runs have `firmware-prod` and runs on `main` have `firmware-dev` (unzip it). The files
 are named `countdown-esp32-<environment>-<target>-<version or ref>[-merged].bin`. Pick the one that matches your
 panel (`esp-wrover-kit` is the 7.5" V2, `esp-wrover-kit-it8951` the 7.8" IT8951) **and the server the board belongs
 to** (`prod` or `dev`), and select the file whose name ends in **`-merged.bin`**. The build merges the bootloader,
@@ -154,7 +154,7 @@ are provisioned on the board, not included in the download.
 A release is a tag. Push a `v*` tag on a commit of `main` (for example `git tag v1.2.3 && git push origin v1.2.3`), or
 open **Actions > Release > Run workflow** on `main`, pick `patch`, `minor` or `major`, and the next `vX.Y.Z` is
 tagged on the head of `main` for you. The **Release** workflow (`.github/workflows/release.yml`) then refuses a tag
-that isn't on `main`, runs the native tests, builds every panel for both targets, and publishes a release with
+that isn't on `main`, runs the native tests, builds every panel for `prod`, and publishes a release with
 generated notes and these files attached:
 
 ```
@@ -163,9 +163,10 @@ countdown-esp32-<environment>-<target>-<tag>-merged.bin    standalone image, fla
 SHA256SUMS.txt
 ```
 
-for `<environment>` in `esp-wrover-kit`, `esp-wrover-kit-it8951` and `<target>` in `prod`, `dev`: eight binaries.
+for `<environment>` in `esp-wrover-kit`, `esp-wrover-kit-it8951` and `<target>` `prod`: four binaries. Dev boards are
+flashed from PlatformIO.
 To get a board onto a release, follow [Flashing without PlatformIO](#flashing-without-platformio) with the merged file
-for its panel and server. **Promoting a build to production is flashing the `prod` file;** nothing is deployed to the
+for its panel. Nothing is deployed to the
 boards, as they have no over-the-air update. The workflow needs no secrets or settings beyond the repository's
 defaults.
 
@@ -393,7 +394,7 @@ connector, or Wi-Fi only reaches a few metres.
 
 `.github/workflows/firmware.yml` runs the native tests (uploading coverage to Codecov under the
 `countdown-esp32` flag) and builds both panel variants for one [target](#targets-dev-and-prod) per run: `prod` on pull requests and `dev` on
-pushes to `main`; a release builds both. The `firmware-prod` and `firmware-dev`
+pushes to `main`; a release builds `prod`. The `firmware-prod` and `firmware-dev`
 artifacts each contain application-only and `-merged.bin` standalone images, with the environment, target and Git ref in
 each filename. Local builds generate the same merged images via `scripts/merge_firmware.py`.
 `.github/workflows/release.yml` makes [releases](#releases), reusing `firmware.yml` for the tests and builds.

@@ -4,7 +4,7 @@ name: Release
 # dashboard: release
 
 # Releasing is tagging: push a v* tag on a commit of main, or press "Run workflow" (Actions > Release) to have the next
-# tag made on the head of main. Either way the tests run, every panel is built for both servers (prod and dev), and
+# tag made on the head of main. Either way the tests run, every panel is built for the production server, and
 # a GitHub release holds the binaries. Boards are flashed by USB, so there is nothing to deploy: promoting a build
 # means flashing the other server's binary (see "Releases" in the README).
 on:
@@ -84,7 +84,7 @@ jobs:
           gh api "repos/$GH_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" > /dev/null
           echo "Tagged $GITHUB_SHA as $TAG"
 
-  # The native tests, then each panel built for each server (firmware.yml), its binaries named with the tag. The
+  # The native tests, then each panel built for production (firmware.yml), its binaries named with the tag. The
   # tag job comes first so nothing is built from a commit that isn't on main.
   firmware:
     needs: tag
@@ -102,7 +102,7 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
     steps:
-      # firmware-prod and firmware-dev, side by side in dist/.
+      # firmware-prod, in dist/.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: firmware-*
@@ -115,11 +115,10 @@ jobs:
           sha256sum -- *.bin > SHA256SUMS.txt
           cat SHA256SUMS.txt
           cat > "$RUNNER_TEMP/notes.md" <<EOF
-          Firmware for the ESP32 e-paper countdown boards, one build per panel and server.
+          Firmware for the ESP32 e-paper countdown boards, one production build per panel.
 
-          - \`-prod-\` files talk to the production server, \`-dev-\` files to the dev/QA server.
           - \`-merged.bin\` is the standalone image to flash at \`0x0\` (a fresh install: it erases the board's saved Wi-Fi and device secret). The other file is the application only.
-          - Flashing a board with the other server's build points it at that server. See [Flashing without PlatformIO](https://github.com/$GH_REPO#flashing-without-platformio).
+          - See [Flashing without PlatformIO](https://github.com/$GH_REPO#flashing-without-platformio) for how to flash a board.
           - Check a download against \`SHA256SUMS.txt\`.
 
           EOF
