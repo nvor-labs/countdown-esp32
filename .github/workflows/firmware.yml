@@ -60,15 +60,18 @@ jobs:
           disable_search: true
 
   # One build per server: prod is what a plain `pio run -e esp-wrover-kit` builds, and dev is the same boards with
-  # the `-dev` environments (see [broker] in platformio.ini). Pull requests build prod only, since dev boards are
-  # flashed locally from PlatformIO; pushes to main and releases build both.
+  # the `-dev` environments (see [broker] in platformio.ini). Pull requests build prod, pushes to main build dev, and
+  # releases (a `version` input) build both.
   build:
     name: build (${{ matrix.target }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ github.event_name == 'pull_request' && fromJSON('["prod"]') || fromJSON('["prod", "dev"]') }}
+        target: >-
+          ${{ inputs.version != '' && fromJSON('["prod", "dev"]')
+          || github.event_name == 'pull_request' && fromJSON('["prod"]')
+          || fromJSON('["dev"]') }}
     env:
       # The hardware environments: one per panel. Add a new one here and in platformio.ini (both targets).
       HARDWARE: esp-wrover-kit esp-wrover-kit-it8951

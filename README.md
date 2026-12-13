@@ -113,8 +113,7 @@ compatible with another controller.
 ### Flashing without PlatformIO
 
 Get the binaries from a [release](#releases) (the **Releases** page), or from a successful **Firmware** GitHub
-Actions run on `main`, which has one artifact per target: `firmware-prod` and `firmware-dev` (unzip the one you need;
-pull request runs have `firmware-prod` only). The files
+Actions run: pull request runs have `firmware-prod` and runs on `main` have `firmware-dev` (unzip it). The files
 are named `countdown-esp32-<environment>-<target>-<version or ref>[-merged].bin`. Pick the one that matches your
 panel (`esp-wrover-kit` is the 7.5" V2, `esp-wrover-kit-it8951` the 7.8" IT8951) **and the server the board belongs
 to** (`prod` or `dev`), and select the file whose name ends in **`-merged.bin`**. The build merges the bootloader,
@@ -393,8 +392,8 @@ connector, or Wi-Fi only reaches a few metres.
 ## CI
 
 `.github/workflows/firmware.yml` runs the native tests (uploading coverage to Codecov under the
-`countdown-esp32` flag) and builds both panel variants for both [targets](#targets-dev-and-prod) on pushes to `main`, and for `prod` only on pull
-requests, since dev boards are flashed locally from PlatformIO. The `firmware-prod` and `firmware-dev`
+`countdown-esp32` flag) and builds both panel variants for one [target](#targets-dev-and-prod) per run: `prod` on pull requests and `dev` on
+pushes to `main`; a release builds both. The `firmware-prod` and `firmware-dev`
 artifacts each contain application-only and `-merged.bin` standalone images, with the environment, target and Git ref in
 each filename. Local builds generate the same merged images via `scripts/merge_firmware.py`.
 `.github/workflows/release.yml` makes [releases](#releases), reusing `firmware.yml` for the tests and builds.
