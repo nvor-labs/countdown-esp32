@@ -88,6 +88,11 @@ jobs:
   # tag job comes first so nothing is built from a commit that isn't on main.
   firmware:
     needs: tag
+    permissions:
+      contents: read
+      # A called workflow's jobs get no more than this, and firmware.yml's test job asks for it (for the Codecov
+      # upload) even though a release skips that upload.
+      id-token: write
     uses: ./.github/workflows/firmware.yml
     with:
       version: ${{ needs.tag.outputs.value }}
