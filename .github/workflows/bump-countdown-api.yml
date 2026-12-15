@@ -93,7 +93,7 @@ jobs:
           # The branch belongs to this workflow and is rebuilt from main on every run, so it is force-pushed.
           git push --force origin "$BRANCH"
 
-          body="Points \`$SUBMODULE\` at countdown-api's main: [${OLD:0:7}...${NEW:0:7}](https://github.com/nvorkinn/countdown-api/compare/$OLD...$NEW).
+          body="Points \`$SUBMODULE\` at countdown-api's main: [${OLD:0:7}...${NEW:0:7}](https://github.com/nvor-labs/countdown-api/compare/$OLD...$NEW).
 
           Opened by the [Bump countdown-api]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/bump-countdown-api.yml) workflow, which moves this PR on with every push to countdown-api's main and says so in a comment. It writes this description only when it opens the PR, so edit it freely."
           title="chore(deps): bump countdown-api to ${NEW:0:7}"
@@ -104,7 +104,7 @@ jobs:
             gh pr edit "$pr" --title "$title"
             if [ "$before" != "$NEW" ]; then
               from="${before:-$OLD}"
-              gh pr comment "$pr" --body "Moved \`$SUBMODULE\` on to countdown-api's main: [${from:0:7}...${NEW:0:7}](https://github.com/nvorkinn/countdown-api/compare/$from...$NEW)."
+              gh pr comment "$pr" --body "Moved \`$SUBMODULE\` on to countdown-api's main: [${from:0:7}...${NEW:0:7}](https://github.com/nvor-labs/countdown-api/compare/$from...$NEW)."
             fi
           else
             gh pr create --base main --head "$BRANCH" --title "$title" --body "$body"
