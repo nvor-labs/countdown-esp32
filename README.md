@@ -393,7 +393,7 @@ connector, or Wi-Fi only reaches a few metres.
 ## CI
 
 `.github/workflows/firmware.yml` runs the native tests (uploading coverage to Codecov under the
-`countdown-esp32` flag) and builds both panel variants for one [target](#targets-dev-and-prod) per run: `prod` on pull requests and `dev` on
+`countdown-esp32` flag, authenticated with GitHub OIDC, so there is no Codecov token secret) and builds both panel variants for one [target](#targets-dev-and-prod) per run: `prod` on pull requests and `dev` on
 pushes to `main`; a release builds `prod`. The `firmware-prod` and `firmware-dev`
 artifacts each contain application-only and `-merged.bin` standalone images, with the environment, target and Git ref in
 each filename. Local builds generate the same merged images via `scripts/merge_firmware.py`.
