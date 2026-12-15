@@ -3,13 +3,13 @@
 ESP32 firmware for the countdown, built with [PlatformIO](https://platformio.org/) on the Arduino framework.
 
 It is a countdown display: the ESP32 port of `countdown-client` (`../countdown/client`). It registers
-with [countdown-server](https://github.com/nvorkinn/countdown-server) as an e-paper screen, then polls `/api/frame` for
+with [countdown-server](https://github.com/nvor-labs/countdown-server) as an e-paper screen, then polls `/api/frame` for
 frames that a renderer has drawn and puts them on the selected Waveshare e-paper panel.
 Each poll also carries the board's logs and metrics to the broker.
 
 ## Setup
 
-The store contract ([countdown-api](https://github.com/nvorkinn/countdown-api)) is a git submodule, `vendor/countdown-api`,
+The store contract ([countdown-api](https://github.com/nvor-labs/countdown-api)) is a git submodule, `vendor/countdown-api`,
 whose generated C++ headers the firmware builds with. Clone with `--recurse-submodules`, or in an existing checkout:
 
 ```sh
@@ -254,7 +254,7 @@ gcovr --root . --filter lib/ --gcov-executable "xcrun llvm-cov gcov" .pio/build/
 ## What each poll sends
 
 The body is the store contract's `FrameReport`
-([countdown-api](https://github.com/nvorkinn/countdown-api), the `vendor/countdown-api` submodule), and the
+([countdown-api](https://github.com/nvor-labs/countdown-api), the `vendor/countdown-api` submodule), and the
 registration its `DeviceRegistration`. `lib/broker_client` builds both requests with the contract's generated C++
 headers (`countdown_api/api.h`: `registerDevice` and `pollFrame`), so the paths and the JSON are the contract's, and
 sends them through its own `Http` port.
