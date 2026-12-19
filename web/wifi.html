@@ -6,10 +6,9 @@
 <meta name="format-detection" content="telephone=no">
 <title>Countdown Wi-Fi set-up</title>
 <style>
-  /* The sign-in's look (../countdown-server/authentik-assets/countdown.css): the page drawn as the e-paper
-     screen in its black bezel, on a plain wall that is light by day and dark at night (the phone's light or
-     dark mode). The fonts and the walls are the files next to this one, copies of the sign-in's: keep them
-     identical. The script at the bottom only needs the elements with ids and the classes it toggles:
+  /* The page is drawn as the e-paper screen in its black bezel, on a plain wall that is light by day and dark
+     at night (the phone's light or dark mode). The fonts and the walls are the files next to this one. The
+     script at the bottom only needs the elements with ids and the classes it toggles:
      panel.waiting and panel.stopped, and body.joining. Open this file from disk to work on it: the script then
      talks to a stand-in board instead of the real one (see mockApi below), and the files load from the folder. */
   @font-face { font-family: "Countdown Ubuntu"; font-weight: 400; font-display: swap; src: url("Ubuntu-Regular.woff2") format("woff2"); }
@@ -112,8 +111,7 @@
   }
 
   /* The logo, rebuilt so its letters can move: they flip over in turn like a departure board. It only
-     moves while the panel is waiting for something (panel.waiting). Drawn to the size of the logo in the
-     sign-in's header (26px high). */
+     moves while the panel is waiting for something (panel.waiting). Drawn 26px high. */
   .loader-pill {
     position: relative;
     display: inline-flex;

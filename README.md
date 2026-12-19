@@ -165,10 +165,10 @@ SHA256SUMS.txt
 
 for `<environment>` in `esp-wrover-kit`, `esp-wrover-kit-it8951` and `<target>` `prod`: four binaries. Dev boards are
 flashed from PlatformIO.
-To get a board onto a release, follow [Flashing without PlatformIO](#flashing-without-platformio) with the merged file
-for its panel. Nothing is deployed to the
-boards, as they have no over-the-air update. The workflow needs no secrets or settings beyond the repository's
-defaults.
+To put a release on a new board, follow [Flashing without PlatformIO](#flashing-without-platformio) with the merged file
+for its panel. To update a board in use, flash the application-only file at `0x10000` instead, as the end of that
+section describes: the merged file erases the board's Wi-Fi and device secret. Nothing is deployed to the boards, as
+they have no over-the-air update. The workflow needs no secrets or settings beyond the repository's defaults.
 
 ### Provisioning a board
 
@@ -376,9 +376,8 @@ connector, or Wi-Fi only reaches a few metres.
   pinned root certificates (`root_certs.h`)
 - `web/`: `wifi.html`, the set-up page, and the fonts and walls it's drawn with, all embedded in the firmware
   (`board_build.embed_txtfiles` and `embed_files`) and served by the board, as the phone has no internet
-  during set-up. The page has the sign-in's look, and the fonts (Ubuntu, under `UFL.txt`) and walls are copies
-  of the sign-in's in `../countdown-server/authentik-assets/`: keep them identical. Open the page from disk to
-  work on its design: it then talks to a stand-in board inside the page
+  during set-up. The fonts are Ubuntu, under `UFL.txt`. Open the page from disk to work on its design: it then
+  talks to a stand-in board inside the page
 - `lib/portal/`: `captive_probe.h`, which recognises Apple's connectivity-check hosts, `portal_api.h`, the
   set-up page's JSON and the state of an attempt to join a network, and `setup_screen.h`, which reads the
   `setup` partition's header (plain C++, tested on the host)
@@ -388,7 +387,6 @@ connector, or Wi-Fi only reaches a few metres.
 - `test/test_broker_client/`: Unity tests for `lib/broker_client`, with fakes of the ports
 - `test/test_epd/`: Unity tests for `lib/epd`, against a fake HAT that records every command and wire change
 - `test/test_portal/`: Unity tests for `lib/portal`
-- `include/`: project headers
 
 ## CI
 
